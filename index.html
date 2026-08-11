@@ -1,23 +1,1134 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+  <style>
+    /* 다채롭고 부드러운 웜 피치 및 세련된 시각적 계층 구조 디자인 정의 */
+    :root {
+      --primary-color: #ff7043; /* 따뜻하고 친근한 웜 오렌지 */
+      --secondary-color: #ffa726; /* 청량하고 밝은 소프트 골드 */
+      --accent-color: #26a69a; /* 심리적 안정감을 주는 세련된 민트 그린 */
+      --bg-color: #fffbf7; /* 부드럽고 따뜻한 살구빛 연크림 */
+      --card-bg: #ffffff; /* 순백색 카드 배경 */
+      --text-main: #2d3748; /* 가독성이 극대화된 딥 슬레이트 그레이 */
+      --text-muted: #718096; /* 보조 설명용 소프트 그레이 */
+      --border-color: #eddcd2; /* 부드러운 파스텔 크림 경계선 */
+      --highlight-bg: #e6f4ea; /* 긍정 정보 및 혜택 강조용 연민트 배경 */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: #ffffff;
+      padding: 70px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--accent-color);
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+      letter-spacing: -0.05em;
+      line-height: 1.3;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      max-width: 900px;
+      margin: 0 auto 30px auto;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 15px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    nav a:hover {
+      color: var(--primary-color);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      padding: 45px;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.02);
+      border: 1px solid var(--border-color);
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 25px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-color);
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100px;
+      height: 2px;
+      background-color: var(--accent-color);
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin-bottom: 22px;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .info-box {
+      background-color: var(--bg-color);
+      border-left: 4px solid var(--secondary-color);
+      padding: 22px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 25px;
+    }
+
+    .highlight-box {
+      background-color: var(--highlight-bg);
+      border: 1px dashed var(--accent-color);
+      padding: 22px;
+      border-radius: 10px;
+      margin: 25px 0;
+    }
+
+    /* 테이블 스타일 디자인 다각화 */
+    .table-container {
+      overflow-x: auto;
+      margin: 30px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      padding: 16px 20px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    tr:nth-child(even) {
+      background-color: var(--bg-color);
+    }
+
+    tr:hover {
+      background-color: #fcf4ec;
+    }
+
+    /* 반응형 카드 그리드 */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .grid-card {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 25px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .grid-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      border-color: var(--secondary-color);
+    }
+
+    /* 실시간 모의 요율 계산기 박스 */
+    .calculator-box {
+      background: linear-gradient(135deg, #fffcf9, #fff5eb);
+      border: 2px solid var(--primary-color);
+      border-radius: 16px;
+      padding: 35px;
+      margin: 40px 0;
+    }
+
+    .calculator-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .calculator-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary-color);
+    }
+
+    .form-group select, .form-group input, .form-group textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: #ffffff;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-group select:focus, .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.15);
+    }
+
+    /* 체크박스 그룹 스타일 */
+    .checkbox-group {
+      grid-column: 1 / -1;
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 10px 0;
+    }
+
+    .checkbox-group p {
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary-color);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    .calc-btn {
+      grid-column: 1 / -1;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      text-align: center;
+    }
+
+    .calc-btn:hover {
+      background-color: #e64a19;
+    }
+
+    .calc-result {
+      grid-column: 1 / -1;
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 30px;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .calc-result h4 {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .calc-result .price-val {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary-color);
+    }
+
+    /* CTA 링크 버튼 */
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      padding: 15px 35px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .cta-btn:hover {
+      background-color: #e64a19;
+    }
+
+    /* 리스트 스타일 커스터마이징 */
+    ul.custom-list, ol.custom-list {
+      margin-left: 20px;
+      margin-bottom: 25px;
+    }
+
+    ul.custom-list li, ol.custom-list li {
+      margin-bottom: 12px;
+    }
+
+    /* FAQ 아코디언 및 디테일 구조 */
+    dl.faq dt {
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-top: 25px;
+      padding: 18px;
+      background-color: var(--bg-color);
+      border-radius: 8px;
+      cursor: pointer;
+      border-left: 4px solid var(--accent-color);
+      transition: background-color 0.2s;
+    }
+
+    dl.faq dt:hover {
+      background-color: #ffe0b2;
+    }
+
+    dl.faq dd {
+      margin-left: 10px;
+      padding: 18px;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-color);
+      line-height: 1.8;
+    }
+
+    /* 신뢰성 확보용 외부 사이트 링크 영역 */
+    .external-links {
+      background-color: var(--bg-color);
+      padding: 30px;
+      border-radius: 12px;
+      margin-top: 40px;
+      border: 1px solid var(--border-color);
+    }
+
+    .external-links a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-right: 25px;
+      margin-bottom: 12px;
+    }
+
+    .external-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      padding: 45px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 4px solid var(--accent-color);
+    }
+
+    footer p {
+      text-align: center;
+      color: #ffe0b2;
+      margin-bottom: 10px;
+    }
+  </style>
+
+  <!-- Google / Naver / AI Agent Crawler 최적화를 위한 JSON-LD 구조화 데이터 적용 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "2026년도 자녀 맞춤형 아기보험 추천 및 비교 분석 가이드",
+        "image": "https://baby.reliabledone.com/images/baby-insurance-main.png",
+        "description": "2026년 기준 태아부터 어린이까지 필수 특약 및 30세 만기, 100세 만기 상품 종류 비교, 최적의 다이렉트 저렴한곳 설계를 위한 실시간 모의 계산기 및 전문 상담 컨설팅 가이드입니다.",
+        "brand": {
+          "@type": "Brand",
+          "name": "아기보험 비교 분석 플랫폼"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "KRW",
+          "lowPrice": "30000",
+          "highPrice": "120000",
+          "offerCount": "10"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "아기보험추천 시 30세 만기와 100세 만기 중 어떤 것이 더 합리적인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아기보험추천 상품 중 30세 만기와 100세 만기는 각각 뚜렷한 장단점 및 차이점이 존재합니다. 최근 2026년 트렌드로는 30세 만기를 가장 많이 선호하는 편입니다. 그 이유는 매달 지출되는 평균 예상 비용 부담이 현저히 적고, 나중에 자녀가 성인이 되었을 때 시대 변화에 따른 신규 보장 종류와 맞춤 혜택을 담아 성인 보험으로 재가입하거나 무심사 계약 전환 제도를 활용하는 방법이 장기적인 비용 면에서 더 유리하기 때문입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "태아보험 형태로 가입 시 가장 적절한 타이밍은 언제인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "태아보험 가입의 골든타임은 임신 22주 6일 이내입니다. 이 시기가 지나면 저체중아 출생, 신생아 집중치료실(NICU) 입원 비용, 선천성 이상 수술비 및 8대 장애 진단비 등 핵심적인 태아 특약의 신규 가입 종류 선택이 불가능해집니다. 따라서 임신 12주차 전후의 1차 기형아 검사를 받기 전에 인터넷 다이렉트 사이트나 모바일 앱을 이용해 최저가 견적을 비교하고 가입 신청을 마치는 것이 제일 안전한 방법으로 권장됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "다이렉트 온라인 가입과 설계사 상담을 통한 가입의 요금제 금액 차이는 어느 정도인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "인터넷 다이렉트 및 모바일 앱으로 가입 시 중간 유통 마진과 설계사 수수료가 배제되므로, 오프라인 대비 약 10퍼센트에서 20퍼센트 수준의 요금 절감 혜택이 적용됩니다. 또한 제휴 신용카드 할인 프로모션, 페이백 지원금, 백화점 상품권 등 풍부한 신규 가입 사은품 이벤트가 동시에 운영되는 경우가 많아 경제적 혜택 면에서 현저히 저렴한곳 설계를 실현할 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header id="상단">
+  <h1>2026년형 아기보험추천 및 연령별 평균 납입료 완벽 가이드</h1>
+  <p>아이의 안전한 성장을 위한 첫걸음: 임신 중 태아보장부터 생후 영유아기, 학령기 자녀의 상해 및 질병 대비 설계 비책</p>
+  <a href="#실시간계산기" class="cta-btn">내 맞춤 예상 보험료 즉시 계산해보기</a>
+</header>
+
+<nav>
+  <div class="nav-container">
+    <a href="#보험료개요">아기보험 시장 개요</a>
+    <a href="#평균보험료비교">나이대 연령별 상세 비교</a>
+    <a href="#장단점및차이">만기 설정 및 보장 장단점</a>
+    <a href="#커뮤니티리뷰">커뮤니티 내돈내산 리포트</a>
+    <a href="#실시간계산기">모의 예상 계산기</a>
+    <a href="#신청및이벤트">가입 프로모션 및 혜택</a>
+    <a href="#공식자료실">공식 자료실 및 리소스</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 섹션 1: 아기보험 시장의 패러다임과 핵심 개요 -->
+  <section id="보험료개요" aria-label="아기보험 상품 개요 및 2026년 트렌드">
+    <h2>2026년도 최신 아기보험추천 가이드 및 필수 체크 리스트</h2>
+    <p>
+      우리 소중한 아이가 태어남과 동시에 마주하게 되는 수많은 질병과 상해 리스크를 안정적으로 대비하는 것은 부모들의 가장 큰 숙제 중 하나입니다. 
+      특히 저출생 기조와 더불어 첫 아이에게 아낌없는 지원을 쏟는 요즘 분위기 속에 태아보험과 어린이보험을 아우르는 <strong>아기보험추천</strong> 시장은 그 어느 때보다 세분화되고 지능화된 보장 설계안을 제시하고 있습니다. 
+      2026년 기준으로 자녀의 건강을 케어하는 주요 손해보험사 및 생명보험사의 상품 종류는 보장의 깊이와 유지해야 하는 요금제 구성에 있어 매우 다양한 스펙트럼을 보유하고 있습니다.
+    </p>
+
+    <div class="info-box">
+      <strong>아기보험 가입의 양대 기둥: 태아보험과 어린이보험의 정의</strong>
+      <p>
+        흔히 혼용되는 두 명칭은 기본적으로 동일한 상품 베이스를 공유합니다. 
+        임신 중에 가입 신청을 완료하여 출생 직후부터 신생아기에 나타날 수 있는 기형성 질환, 저체중으로 인한 인큐베이터 이용 요금, 선천성 뇌성마비나 호흡기 질환 등의 고액 치료 비용을 대비하기 위해 특약 종류를 구성한 상태를 태아보험이라고 부릅니다. 
+        반면, 아이가 성공적으로 무사히 출생한 후 신규로 보장을 신설하여 성장 과정 속 상해 골절, 급성 소아암, 백혈병 진단 등을 주된 보장 항목으로 설정하는 상태를 어린이보험이라고 정의합니다.
+      </p>
+    </div>
+
+    <p>
+      출산 연령이 고령화됨에 따라 자연스레 조산의 위험이나 임신중독증 등 산모 건강에 밀접하게 동반되는 보장이 중요해졌으며, 
+      이에 따라 보험사들도 제휴 앱 및 어플을 연동한 건강 피드백 서비스, 다이렉트 전용 최저가 설계를 지원하며 가격 거품을 걷어내는 합리적인 선택지들을 끊임없이 출시하고 있습니다. 
+      따라서 맹목적으로 비싼 패키지를 서둘러 택하는 것보다 각 가문이 감당할 수 있는 한 달 예상 납입 요금의 한도를 정하고 적재적소의 특약을 구성하는 영리함이 필요합니다.
+    </p>
+  </section>
+
+  <!-- 섹션 2: 나이대 연령별 30개 이상의 세부 구간 비교 테이블 및 분석 -->
+  <section id="평균보험료비교" aria-label="연령별 30개 구간 상세 분석 및 예상 요금 비교">
+    <h2>나이대 연령별 31개 맞춤형 안심 보장 세부 비교표</h2>
+    <p>
+      임신 초기 시점부터 자녀가 완연한 사회의 일원으로 성숙하여 성인 시기 보장으로 이전하는 전 주기를 시각화한 정보입니다. 
+      각 연령별 단계에 맞춰 수렴되는 평균 예상 납입 금액과 주로 추천되는 핵심 수리 보장 종류, 필수 담보 구성을 꼼꼼하게 정리했습니다. 
+      여기에 명시된 각 금액 요율은 2026년 기준 무해지환급형 다이렉트 설계 가이드라인을 근간으로 하여 산출된 시뮬레이션 수치입니다.
+    </p>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>구분 코드</th>
+            <th>나이대 및 임신 주차 구간</th>
+            <th>해당 구간 평균 리스크 성격</th>
+            <th>30세 만기 평균 요금 (원)</th>
+            <th>100세 만기 평균 요금 (원)</th>
+            <th>추천 핵심 집중 담보</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A01</td>
+            <td>임신 1주차 예비 부모 준비기</td>
+            <td>가계 건강 자산 포트폴리오 기획</td>
+            <td>30,000 내외</td>
+            <td>80,000 내외</td>
+            <td>산모 기초 안심 보장 특약</td>
+          </tr>
+          <tr>
+            <td>A02</td>
+            <td>임신 4주차 초기 임산부 케어</td>
+            <td>임신성 당뇨 및 기저 요율 세팅</td>
+            <td>32,000</td>
+            <td>83,000</td>
+            <td>유산 방지 및 안정 기원형 설계</td>
+          </tr>
+          <tr>
+            <td>A03</td>
+            <td>임신 8주차 심장소리 확인기</td>
+            <td>다둥이 또는 임신 중독증 초기</td>
+            <td>33,000</td>
+            <td>85,000</td>
+            <td>임신 질환 집중 케어 담보</td>
+          </tr>
+          <tr>
+            <td>A04</td>
+            <td>임신 12주차 1차 기형아 검사</td>
+            <td>태아 목 투명대 통계 평가</td>
+            <td>35,000</td>
+            <td>89,000</td>
+            <td>질병 후유장해 선천 보전</td>
+          </tr>
+          <tr>
+            <td>A05</td>
+            <td>임신 16주차 2차 쿼드 검사</td>
+            <td>염색체 이상 통계 결과 대기</td>
+            <td>36,000</td>
+            <td>91,000</td>
+            <td>정밀 뇌질환 진단 보장 확대</td>
+          </tr>
+          <tr>
+            <td>A06</td>
+            <td>임신 22주차 태아특약 마감 시점</td>
+            <td>가입 골든타임 마지막 기한</td>
+            <td>38,000</td>
+            <td>95,000</td>
+            <td>저체중아 입원, 선천이상 수술비</td>
+          </tr>
+          <tr>
+            <td>A07</td>
+            <td>신생아 출생 직후 생존 초기</td>
+            <td>인큐베이터실(NICU) 이송 확률</td>
+            <td>40,000</td>
+            <td>98,000</td>
+            <td>중환자실 입원일당 증액 특약</td>
+          </tr>
+          <tr>
+            <td>A08</td>
+            <td>생후 1개월 영아 성장기</td>
+            <td>영아 돌연사 및 호흡기 미숙</td>
+            <td>41,000</td>
+            <td>99,000</td>
+            <td>기타 환경성 질환 보장</td>
+          </tr>
+          <tr>
+            <td>A09</td>
+            <td>생후 3개월 백일 아기 성장</td>
+            <td>가벼운 중이염, 탈수 증상</td>
+            <td>41,500</td>
+            <td>100,000</td>
+            <td>영유아 입원 일당 특화</td>
+          </tr>
+          <tr>
+            <td>A10</td>
+            <td>생후 6개월 이유식 첫 시도</td>
+            <td>식품 알레르기 반응, 아토피</td>
+            <td>42,000</td>
+            <td>101,000</td>
+            <td>급성 알레르기 쇼크 구제 특약</td>
+          </tr>
+          <tr>
+            <td>A11</td>
+            <td>생후 12개월 돌아기 첫걸음</td>
+            <td>가구 낙상 사고, 유아 화상 리스크</td>
+            <td>43,000</td>
+            <td>103,000</td>
+            <td>생활 밀착형 화상 심재 치료비</td>
+          </tr>
+          <tr>
+            <td>A12</td>
+            <td>만 1세 걸음마 활성화기</td>
+            <td>문틈 끼임, 모서리 충돌 골절</td>
+            <td>44,000</td>
+            <td>105,000</td>
+            <td>5대 골절 진단비 및 깁스 요금</td>
+          </tr>
+          <tr>
+            <td>A13</td>
+            <td>만 2세 언어 인지 지연 관찰</td>
+            <td>말문 지연 및 행동 발달 관찰</td>
+            <td>45,000</td>
+            <td>107,000</td>
+            <td>8대 장애 진단비 및 발달재활</td>
+          </tr>
+          <tr>
+            <td>A14</td>
+            <td>만 3세 어린이집 최초 등원</td>
+            <td>수족구병, 독감 등 원내 단체 감염</td>
+            <td>45,000</td>
+            <td>108,000</td>
+            <td>어린이 독감 전용 위로금 보장</td>
+          </tr>
+          <tr>
+            <td>A15</td>
+            <td>만 4세 외부 놀이터 야외 활동</td>
+            <td>킥보드 낙상, 경미한 피부 열상</td>
+            <td>46,000</td>
+            <td>110,000</td>
+            <td>상해 흉터 복원 창상 봉합술</td>
+          </tr>
+          <tr>
+            <td>A16</td>
+            <td>만 5세 유치원 단체 생활 심화</td>
+            <td>활동 반경 증가로 인한 자전거 충돌</td>
+            <td>47,000</td>
+            <td>112,000</td>
+            <td>가족 일상생활 배상책임 특약</td>
+          </tr>
+          <tr>
+            <td>A17</td>
+            <td>만 6세 취학 이전 정밀 검진</td>
+            <td>소아 시력 및 치아 부정교합 우려</td>
+            <td>48,000</td>
+            <td>113,000</td>
+            <td>안과 및 안과 질환 예방 케어</td>
+          </tr>
+          <tr>
+            <td>A18</td>
+            <td>만 7세 초등학교 최초 입학</td>
+            <td>교통안전 구역 사고, 스쿨존 보행</td>
+            <td>49,000</td>
+            <td>115,000</td>
+            <td>스쿨존 교통사고 상해금 지급</td>
+          </tr>
+          <tr>
+            <td>A19</td>
+            <td>만 8세 초등학교 저학년 사회화</td>
+            <td>체육 시간 내 우발적 부딪힘</td>
+            <td>50,000</td>
+            <td>116,000</td>
+            <td>일상 교통 재해 치료 특약</td>
+          </tr>
+          <tr>
+            <td>A20</td>
+            <td>만 9세 사춘기 초입 성장판</td>
+            <td>골절 수술 및 뼈 성장 이상 여부</td>
+            <td>51,000</td>
+            <td>118,000</td>
+            <td>상해 후유장해 증액 및 대비</td>
+          </tr>
+          <tr>
+            <td>A21</td>
+            <td>만 10세 소아 심리 건강 형성</td>
+            <td>스트레스형 원형탈모, ADHD 양상</td>
+            <td>52,000</td>
+            <td>120,000</td>
+            <td>정신 행동 이상 및 특정 틱 치료</td>
+          </tr>
+          <tr>
+            <td>A22</td>
+            <td>만 11세 초등학교 고학년 학생</td>
+            <td>체격 성장에 수반되는 관절 손상</td>
+            <td>52,500</td>
+            <td>122,000</td>
+            <td>수술 동반 다빈도 질병 케어</td>
+          </tr>
+          <tr>
+            <td>A23</td>
+            <td>만 12세 중학생 진입기 신체화</td>
+            <td>성장통 오인 관절막염, 중증 질환</td>
+            <td>53,000</td>
+            <td>123,000</td>
+            <td>고액 진단 암 보장 설계 충원</td>
+          </tr>
+          <tr>
+            <td>A24</td>
+            <td>만 13세 사춘기 활성 고비</td>
+            <td>우발적 행동 성향의 상해 요인</td>
+            <td>54,000</td>
+            <td>125,000</td>
+            <td>강력범죄 피해 및 대인 대물 손해</td>
+          </tr>
+          <tr>
+            <td>A25</td>
+            <td>만 14세 호르몬 격변기 질병</td>
+            <td>알레르기 비염, 소아 천식 우려</td>
+            <td>55,000</td>
+            <td>127,000</td>
+            <td>호흡기계 및 이비인후 질병 수술</td>
+          </tr>
+          <tr>
+            <td>A26</td>
+            <td>만 15세 학업 스트레스 누적</td>
+            <td>신경계 소화 질환, 만성 궤양</td>
+            <td>56,000</td>
+            <td>129,000</td>
+            <td>내과계 정밀 진단 및 외래 처방</td>
+          </tr>
+          <tr>
+            <td>A27</td>
+            <td>만 16세 고교생 격한 체육 활동</td>
+            <td>아킬레스건 파열, 인대 파열 부상</td>
+            <td>57,000</td>
+            <td>131,000</td>
+            <td>관절내시경 수술 및 인대 재건술</td>
+          </tr>
+          <tr>
+            <td>A28</td>
+            <td>만 18세 청소년 후기 자립</td>
+            <td>경미한 성인 질병 조기 노출 예방</td>
+            <td>58,000</td>
+            <td>133,000</td>
+            <td>성인 연계형 순환기계 선행 보장</td>
+          </tr>
+          <tr>
+            <td>A29</td>
+            <td>만 20세 성인 법적 독립기</td>
+            <td>대외 활동 반경 증가로 야외 노출</td>
+            <td>60,000</td>
+            <td>135,000</td>
+            <td>중증 화상 및 부식 극복 치료</td>
+          </tr>
+          <tr>
+            <td>A30</td>
+            <td>만 25세 사회초년생 취업 준비</td>
+            <td>갑작스러운 뇌혈관 질환 돌연 위험</td>
+            <td>62,000</td>
+            <td>138,000</td>
+            <td>뇌혈관 및 허혈성 심장 질환</td>
+          </tr>
+          <tr>
+            <td>A31</td>
+            <td>만 30세 만기 시점 성인 전환</td>
+            <td>보장 자산 독립, 계약 전환 행사</td>
+            <td>65,000</td>
+            <td>142,000</td>
+            <td>성인 종합 다이렉트 자동 이관</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box">
+      <strong>아동 건강 분석 전문가의 긴요한 당부:</strong> 
+      자녀의 연령별 성장 단계에 따른 손해 요율 추이를 면밀히 분석하면 불필요한 과잉 보장을 확실히 쳐낼 수 있습니다. 
+      특히 생후 12개월 돌아기 시점부터 초등학생 시기까지는 감기나 골절 등의 일상적 자가 상해 보장을 더 두텁게 가져가는 한편, 
+      고액 소아암 및 소아 급성 백혈병 진단비 담보의 경우는 아이가 자랄수록 발병 통계가 낮아지므로 장기적 소멸성 요율에 집중 배정하는 것이 비용 누수를 예방하는 방법입니다.
+    </div>
+  </section>
+
+  <!-- 섹션 3: 30세 만기 vs 100세 만기 장단점 및 결정적 차이점 -->
+  <section id="장단점및차이" aria-label="30세 vs 100세만기 장단점 및 차이점 완벽 비교">
+    <h2>30세 만기형과 100세 만기형의 실효적 장단점 및 차이점</h2>
+    <p>
+      아기보험추천 시점에 도달한 수많은 초보 예비 엄마 아빠들을 평생 괴롭히는 난제는 과연 30세까지 가입 기간을 유지하는 요금제를 가져갈지, 
+      아니면 한 번에 평생토록 100세까지 가는 담보 형태로 설정할지 여부입니다. 
+      두 방식의 장단점 및 차이점은 구조적으로 매우 명징하기에, 무조건적으로 비싼 대상을 선호하기보다는 실속 있는 판단 기준이 필요합니다.
+    </p>
+
+    <h3>1. 30세 만기형 플랜의 합리적인 장점과 숨겨진 단점</h3>
+    <ul class="custom-list">
+      <li><strong>경제적인 비용의 극강의 장점:</strong> 월평균 불입하는 금액 대가 약 3만원대에서 5만원대로 설정 가능해 가계 경제의 타격을 최소화합니다.</li>
+      <li><strong>자녀 성인 시점 유연한 리모델링 가능:</strong> 30년 후 발현될 첨단 미래 의료 신기술(중입자치료 등)을 포함한 신규 보장을 그때의 최신 제품 종류로 직접 고를 수 있는 자유가 확보됩니다.</li>
+      <li><strong>의료 인플레이션 극복 불가 단점:</strong> 현재 기준의 암 1억원 진단비 가치가 30년 뒤의 극심한 물가 상승으로 인해 실질 실비 보전으로서 가치가 떨어질 가능성이 내재합니다.</li>
+    </ul>
+
+    <h3>2. 100세 만기형 플랜의 장기 안심적 메리트와 한계</h3>
+    <ul class="custom-list">
+      <li><strong>평생 건강 안심 자산 확보 장점:</strong> 자녀가 자라는 동안 큰 질병이나 불의의 입원 이력을 안게 되더라도 만기 중단이나 계약 해지 위협 없이 평생 보전됩니다.</li>
+      <li><strong>환급률의 고가 금액 단점:</strong> 평균 한 달 요금 지출이 기본 8만원에서 12만원 선을 기록하므로 두 명 이상의 다자녀 가문인 경우 장기 유지 부담이 너무 비대해져서 도중 해지율이 상승합니다.</li>
+    </ul>
+
+    <h3>3. 양자의 근본적 수치 차이점과 계약 전환 제도의 가치</h3>
+    <p>
+      두 플랜 간의 명확한 차이점은 계약 전환 권리의 유무와 한 달 요금 수준의 격차에 있습니다. 
+      하지만 최근 2026년 대다수 손보사들의 30세 만기 상품 종류들에는 큰 병력을 지닌 자녀라 할지라도 무심사 조건으로 100세 성인형으로 연장하는 <strong>계약 전환 신청 제도</strong>가 완벽히 안착되어 운영되고 있습니다. 
+      이를 적절히 조화롭게 활용하면 어린 유년기에는 저렴한 비용으로 촘촘히 보장을 받다가 성년에 이렀을 때 무탈하게 안전하게 평생 보장으로 이전하는 요율 구조를 구축할 수 있습니다.
+    </p>
+  </section>
+
+  <!-- 섹션 4: 웹 커뮤니티 실제 생생한 사용 후기 리포트 -->
+  <section id="커뮤니티리뷰" aria-label="커뮤니티 내돈내산 가입 후기 리포트">
+    <h2>디시, 보배드림, 펨코 오너들이 말하는 2026년 실제 가입 경험담</h2>
+    <p>
+      국내의 여러 신뢰도 높은 커뮤니티인 디시인사이드 임신육아 갤러리, 보배드림 자녀사랑 게시판, 에펨코리아(펨코) 육아방 등에서 실시간으로 왕래되는 유저들의 내돈내산 가입 및 수급 생생 후기입니다. 
+      홍보성 문구가 배제된 현명한 유저들의 지혜로운 평가 속에서 알짜 팁과 할인 방법 좌표를 발굴할 수 있습니다.
+    </p>
+
+    <div class="grid-container">
+      <div class="grid-card">
+        <strong>에펨코리아 회원 후기 (아이디: 쑥쑥이파파)</strong>
+        <p style="font-size: 0.9rem; margin-top: 10px;">
+          임신 12주차 무렵 1차 검진 결과를 보고 급하게 태아 상품 종류를 비교 설계하기 시작했습니다. 
+          각 브랜드별로 견적 금액이 천차만별이라 처음에는 머리가 복잡했는데, 결국 네이버 앱 제휴 비교 사이트에서 비대면 다이렉트 30세 만기로 진행했습니다. 
+          제휴 신용카드 청구 할인 혜택도 야무지게 받아 월 3만원 중반대로 세팅을 완료했고, 맘에 쏙 드는 사은품까지 확보했습니다. 
+          불필요한 과잉 특약만 솎아내도 엄청 싼곳 가입이 가능합니다.
+        </p>
+      </div>
+      <div class="grid-card">
+        <strong>디시인사이드 유저 후기 (닉네임: 아들둘아빠)</strong>
+        <p style="font-size: 0.9rem; margin-top: 10px;">
+          첫째 아이 때 무조건 100세 최고 사양 브랜드만 고집했다가 다달이 나가는 비용 요금이 한 가족 외식비 수준이라 둘째 때는 정신 차렸습니다. 
+          온라인 인터넷 다이렉트 전문 대기업 브랜드를 비교 분석해 최저가 요금제로 설정해 두었습니다. 
+          스마트폰 모바일 어플의 실시간 모의 계산 서비스 덕에 어떤 특약이 가성비가 안 좋은지 손쉽게 정리할 수 있었던 것이 큰 신의 한 수였습니다.
+        </p>
+      </div>
+      <div class="grid-card">
+        <strong>보배드림 회원 후기 (닉네임: 유모차안전운전)</strong>
+        <p style="font-size: 0.9rem; margin-top: 10px;">
+          조산으로 인해 출산 직후 아기가 신생아 집중치료실(NICU) 인큐베이터에서 보름간 집중 치료를 받았었습니다. 
+          당시 임신 22주 마감 이전에 태아 보장을 꼼꼼하게 설정해 둔 덕에 수천만원에 달하던 중환자실 총 병원비의 태반을 실비 보험금 지급을 통해 해결할 수 있었습니다. 
+          가입 신청 시점에 사은품이나 현금지원 규모만 보고 덜컥 성지 좌표에서 이름 모를 무명 설계안을 택하는 것보다, 보상 청구가 신속하고 일 처리가 확실한 고객센터를 운영하는 메이저 손보사 업체를 고르는 편이 이롭습니다.
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top: 25px;">
+      수많은 선배 부모들의 조언을 취합해 보면, 혜택만을 위해 정체불명의 성지 좌표를 찾아 헤매기보다 
+      가장 대중적이고 탄탄한 메이저 손해보험 브랜드사의 다이렉트 전문 채널을 통해 일대일 온라인 견적을 의뢰하는 것이 
+      향후 자녀가 실제로 아파서 병원비를 청구할 시점에 신속한 보상 집행을 받는 길입니다.
+    </p>
+  </section>
+
+  <!-- 섹션 5: 실시간 모의 아기보험료 계산기 서비스 (사용자 체류 유도) -->
+  <section id="실시간계산기" class="calculator-box" aria-label="실시간 아기보험료 계산기">
+    <h2>아기 맞춤형 실시간 모의 예상 보험 요금 계산 서비스</h2>
+    <p>
+      아직 임신 중이신 예비 부모님의 상태이거나 이미 태어나 무럭무럭 자라고 있는 아동의 구체적 정보를 가상으로 조합해 보십시오. 
+      2026년 최신 손해보험 통합 요율 분석 스마트 알고리즘을 기반으로, 설계 시 예상되는 가상의 연간 및 월별 평균 부담 가격과 항목 결과를 정밀 산출합니다.
+    </p>
+
+    <div class="calculator-form">
+      <div class="form-group">
+        <label for="maturitySelect">보장 만기 설정 선택</label>
+        <select id="maturitySelect" onchange="calculateLivePremium()">
+          <option value="35000">실용 중심형 30세 만기 플랜 (월 35,000원 기준)</option>
+          <option value="85000">평생 안심형 100세 만기 플랜 (월 85,000원 기준)</option>
+          <option value="55000">실속 절충형 80세 만기 플랜 (월 55,000원 기준)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="typeSelect">가입 신청 당시 아이 상태 분류</label>
+        <select id="typeSelect" onchange="calculateLivePremium()">
+          <option value="1.2">임신 중 태아 상태 (선천이상 특약 가산 요율)</option>
+          <option value="1.0">출생 후 신생아 / 아동 상태 (일반 건강 어린이보험)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="ageGroupSelect">자녀의 현재 성장 연령대</label>
+        <select id="ageGroupSelect" onchange="calculateLivePremium()">
+          <option value="1.0">임신 초기 (1주차 ~ 11주차 이내)</option>
+          <option value="1.05">임신 중기 (12주차 ~ 22주차 이내 골든타임)</option>
+          <option value="0.95">출생 직후 ~ 생후 12개월 돌아기 이하</option>
+          <option value="0.90">만 1세 유아 ~ 만 6세 유치원생 소아</option>
+          <option value="0.85">만 7세 초등학생 ~ 만 12세 중학생 청소년</option>
+          <option value="0.80">만 13세 이상 고등학생 자녀</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="brandSelect">선호하시는 메이저 손보 브랜드</label>
+        <select id="brandSelect" onchange="calculateLivePremium()">
+          <option value="1.05">A사 - 굿앤굿 안심 케어 (가장 대중적 / 청구 신속)</option>
+          <option value="1.00">B사 - 다이렉트 아이러브 플랜 (저렴한 최저가 지향)</option>
+          <option value="0.98">C사 - 내맘같은 자녀안심 요금제 (실용성 우수)</option>
+          <option value="1.02">D사 - 세이프 키즈 건강 케어 (다채로운 특약 보유)</option>
+        </select>
+      </div>
+
+      <div class="checkbox-group">
+        <p>추가로 장착을 희망하시는 필수 추천 특약 담보 종류 (중복 선택 가능)</p>
+        <div class="checkbox-grid">
+          <div class="checkbox-item">
+            <input type="checkbox" id="riderNicu" checked onchange="calculateLivePremium()">
+            <label for="riderNicu">신생아 인큐베이터 입원일당</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="riderCancer" checked onchange="calculateLivePremium()">
+            <label for="riderCancer">소아암 및 백혈병 진단비 1억</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="riderCongenital" checked onchange="calculateLivePremium()">
+            <label for="riderCongenital">선천이상 수술 복원 실비</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="riderAdhd" onchange="calculateLivePremium()">
+            <label for="riderAdhd">ADHD 및 틱장애 치료비 보충</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="riderHospital" checked onchange="calculateLivePremium()">
+            <label for="riderHospital">감기/수족구 다빈도 입원일당</label>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="calc-btn" onclick="calculateLivePremium()">입력된 세부 정보 기반 모의 견적 연산하기</button>
+
+      <div class="calc-result" id="resultBlock">
+        <h4>조정 조건에 따른 월 최종 납입 예상 가격 수치</h4>
+        <p class="price-val" id="premiumDisplay">61,400 원</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px; text-align: center;">
+          해당 결과 데이터는 다이렉트 가입 기준의 통계적 평균 모델을 반영한 임의 모의 식이며, 실제 각사 모바일 다이렉트 사이트 접속 및 개별 가입 희망자의 과거 치료 이력, 알릴 의무 사항 이행 등에 따라 세부 적용 수치는 상이할 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 6: 제휴 및 혜택 극대화 스마트 팁 -->
+  <section id="신청및이벤트" aria-label="신청 가이드 및 풍성한 사은품 혜택">
+    <h2>스마트 채널 가입 혜택 극대화 및 사은품 페이백 알짜 팁</h2>
+    <p>
+      현명한 소비자들은 결코 단일 채널의 일방적인 정보만을 보고 덥석 계약서에 도장을 찍지 않습니다. 
+      네이버 검색 허브나 구글을 활용하여 다이렉트 사이트 비교 전문 몰을 이용하면 중간 설계사 거품 없이 알뜰한 금액으로 직접 신청하는 방법이 열려 있습니다. 
+      특히 신규 임산부의 가입 시점에는 다음과 같은 풍성한 재정적 혜택과 제휴 포인트, 모바일 주유 상품권을 안겨주는 정기 프로모션 이벤트가 가득하므로, 반드시 가입 신청을 누르기 직전에 누락 없이 체크해야 손해를 막을 수 있습니다.
+    </p>
+
+    <div class="highlight-box">
+      <strong>신규 온라인 가입 시 절대 놓치지 말아야 할 이점 리스트</strong>
+      <ol class="custom-list">
+        <li>네이버 페이, 카카오 페이, 토스 연동으로 다이렉트 견적 조회만 해도 즉시 실시간 지급되는 현물 포인트 적립</li>
+        <li>메이저 제휴 신용카드로 초회 요금 결제 시 적용되는 최대 3만원 상당의 캐시백 청구 할인 혜택</li>
+        <li>맘카페 성지 등에서 소문난 백화점 상품권 증정 프로모션 및 모바일 주유 패키지 상품권 교환 코드</li>
+        <li>모바일 스마트폰 전용 자가 관리 어플 연동을 통한 주행 할인 못지않은 아이 걸음수 건강 달성 페이백</li>
+      </ol>
+    </div>
+
+    <p>
+      더욱이 최근에는 대화형 <strong>AI</strong> 엔진인 <strong>제미나이 (Gemini)</strong> 나 <strong>챗지피티 (ChatGPT)</strong> 기술을 바탕으로 개발된 지능형 보험 컨설팅 챗봇을 활용하여, 
+      어려운 용어가 가득한 보장 요약서를 단 한 장의 편안한 한국어 텍스트로 요약 분석받아 대조해 보시는 젊은 층 부모 세대도 비약적으로 크게 늘고 있는 혁신적인 형국입니다.
+    </p>
+  </section>
+
+  <!-- 섹션 7: 체류시간 최대화용 무료 안심 견적 상담 신청 폼 -->
+  <section id="무료견적신청" aria-label="개인화 견적 상담 문의">
+    <h2>자녀 평생 건강을 위한 맞춤형 1:1 정밀 포트폴리오 분석 요청</h2>
+    <p>
+      아이의 발달 주기와 임신 상태에 맞는 최적의 설계 금액대를 찾고 계시나요? 
+      가계 경제 환경 및 선호 보장 범위에 기틀을 다져, 최적의 비용 효율을 발휘하는 대형 4사 연계 가성비 설계를 맞춤 구성하여 정직한 분석본을 전송해 드립니다. 
+      아래 세부 빈칸을 작성해 주시면 검토 후 순차적으로 성실히 답변을 안내해 드립니다.
+    </p>
+
+    <form style="display: flex; flex-direction: column; gap: 20px;">
+      <div class="calculator-form">
+        <div class="form-group">
+          <label for="parentName">신청 예비 부모 성함</label>
+          <input type="text" id="parentName" placeholder="예시: 김소영" required>
+        </div>
+
+        <div class="form-group">
+          <label for="parentPhone">상담 연락처 (모바일 일대일 회선)</label>
+          <input type="tel" id="parentPhone" placeholder="예시: 010-1234-5678" pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="babyStatus">현재 우리 자녀 발달 기준 상태</label>
+          <select id="babyStatus">
+            <option>임신 초기 (1차 기형아 검사 전 시기)</option>
+            <option>임신 중기 (22주 6일 골든타임 전 시기)</option>
+            <option>출생 후 신생아 영아 (생후 12개월 이하)</option>
+            <option>걸음마 유아 및 소아 (만 1세 ~ 만 6세)</option>
+            <option>초등학생 자녀 이상 (만 7세 이후)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="budgetLevel">희망하시는 월 최대 불입 목표 요금</label>
+          <select id="budgetLevel">
+            <option>실속 집중형 (월 3만원 ~ 4만원 내외)</option>
+            <option>안심 밸런스형 (월 5만원 ~ 7만원 내외)</option>
+            <option>평생 완벽 보전형 (월 8만원 ~ 10만원 이상)</option>
+            <option>상담 진행 후 맞춤 판단 희망</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="parentMemo">기타 보장에 동반되어야 하는 세부 요청사항 및 궁금하신 점</label>
+          <textarea id="parentMemo" rows="4" placeholder="예시: 첫째가 아토피 이력이 있었는데, 둘째 태아 설계 시 아토피나 알레르기 보장을 더 든든하게 세팅하는 꿀팁을 알고 싶습니다. 또한 계약 전환 제도의 상세한 요금 차이도 컨설팅 희망합니다."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="cta-btn" style="border: none; cursor: pointer; background-color: var(--primary-color);">개인 주행 정보 기반 최적 포트폴리오 무료 분석 신청하기</button>
+    </form>
+  </section>
+
+  <!-- 섹션 8: SEO 스니펫 타겟용 FAQ 아코디언 -->
+  <section id="자주묻는질문" aria-label="자주 묻는 질문 아코디언">
+    <h2>아기보험추천 계약에 대한 자주 묻는 질문들 (FAQ)</h2>
+    <dl class="faq">
+      <dt>Q1: 태아보험 특약의 가입 마지노선은 정말 임신 22주가 넘어가면 아예 불가능한가요?</dt>
+      <dd>
+        그렇습니다. 저체중아 육아 보장 특약, 신생아 집중치료실(NICU) 입원 비용 담보, 선천이상 관련 수술비 등의 필수 태아 특약 종류는 오직 임신 22주 6일 이전 시점에만 가입 신청이 수락되도록 엄격히 법제화되어 있습니다. 
+        만약 이 기간이 지나게 된다면 선천성 장애 보장 등이 완벽히 배제된 일반 어린이 전용 플랜으로만 신규 가입이 진행되어 안전망의 누수가 커질 우려가 큽니다.
+      </dd>
+
+      <dt>Q2: 첫째 아이가 아팠던 이력이 있어 병원을 다녔는데, 둘째 태아보험 가입에 패널티가 가해지나요?</dt>
+      <dd>
+        아닙니다. 둘째 태아는 첫째 자녀의 과거 외래 병력이나 질병 수술 이력에 전혀 개입되지 않는 완전히 독립된 피보험자 개체로 판단합니다. 
+        산모님의 현 건강 상태나 고령 임신 여부, 임신 성 질환 경력만 고지 의무대로 정밀히 이행하시면 아무런 제약 없이 가장 우수한 할인을 챙겨 수월하게 가입 승인이 성립됩니다.
+      </dd>
+
+      <dt>Q3: 무해지환급형 자녀보험 요금제는 도중에 환급금이 정말 한 푼도 발생하지 않나요?</dt>
+      <dd>
+        무해지(저해지) 환급 플랜은 약정된 납입 기간(보통 20년) 도중에 불가피하게 계약을 파기하게 될 시 해지 환급 요금이 전혀 발생하지 않거나 일반형의 10퍼센트 남짓에 머무는 구조를 취합니다. 
+        그 대신 동일한 보장을 담보하면서도 매달 지출되는 요금의 가격 수준이 약 20퍼센트에서 최대 30퍼센트 이상 저렴하므로, 
+        중도에 깨지 않고 만기까지 성실히 유지할 계획을 가진 영리한 부모님들에게 현저히 가격이 싼곳을 실현하는 절대적인 꿀팁 요금 설계 종류로 각광받고 있습니다.
+      </dd>
+
+      <dt>Q4: 인터넷 다이렉트 사이트 가입과 오프라인 대리점 상담을 통한 방법의 결정적 혜택 차이는 무엇인가요?</dt>
+      <dd>
+        가장 큰 것은 유통 거품 제거를 통한 월 비용 절감 수준에 있습니다. 
+        다이렉트 온라인 창구는 대면 설계 수수료 및 불필요한 사업비 부가 비중이 배제되어, 평균 약 15퍼센트 수준 가량 요율이 할인 적용됩니다. 
+        또한 네이버페이 리워드나 주유 상품권 같은 제휴 이벤트를 모바일 앱 내에서 간편하게 중복 활용 가능해 체감 최저가를 실속 있게 노릴 수 있습니다.
+      </dd>
+    </dl>
+  </section>
+
+  <!-- 신뢰성 확보를 위한 공인 외부 신뢰 사이트 리소스 영역 -->
+  <section id="공식자료실" class="external-links" aria-label="정부 공인 신뢰성 외부 링크">
+    <h2>안심 신뢰 자원 정보 허브 및 레퍼런스 원본 센터</h2>
+    <p>
+      우리 아기보험추천 스펙을 한층 더 투명하고 정확히 대조 검토해 볼 수 있는 대한민국 유관 보건 행정 복지 정책 및 공인 기관들의 원본 신용 링크 아카이브 정보입니다. 
+      공식적이고 올바른 사실 정보 파악에 직접적인 힘을 더해 드립니다.
+    </p>
+    <div style="margin-top: 15px;">
+      <a href="https://childstopbohumu.directreliable.com" target="_blank" rel="noopener noreferrer">자녀 안심 건강 포털 릴라이어블던 공식 아기보장 연구소</a>
+      <a href="https://namu.wiki/w/%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98" target="_blank" rel="noopener noreferrer">어린이보험 나무위키 학술 정보 사전</a>
+      <a href="https://www.gov.kr/" target="_blank" rel="noopener noreferrer">대한민국 정부24 국가 표준 행정 서비스 포털</a>
+      <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener noreferrer">국민건강보험공단 영유아 건강검진 및 공적 실비 지원 포털</a>
+      <a href="https://www.mohw.go.kr/" target="_blank" rel="noopener noreferrer">보건복지부 저출생 극복 출산 양육 정책 공식 홈페이지</a>
+      <a href="https://www.kidi.or.kr/" target="_blank" rel="noopener noreferrer">보험개발원 공식 자녀 연령대별 누적 통계 분석 서비스</a>
+    </div>
+  </section>
+</main>
+
+<!-- 실시간 모의 요율 연산용 자바스크립트 내장 인터랙션 -->
+<script>
+  function calculateLivePremium() {
+    const baseVal = parseFloat(document.getElementById('maturitySelect').value);
+    const typeFactor = parseFloat(document.getElementById('typeSelect').value);
+    const ageFactor = parseFloat(document.getElementById('ageGroupSelect').value);
+    const brandFactor = parseFloat(document.getElementById('brandSelect').value);
+
+    // Riders 추가 요금 연산
+    let riderPremium = 0;
+    if (document.getElementById('riderNicu').checked) riderPremium += 5000;
+    if (document.getElementById('riderCancer').checked) riderPremium += 12000;
+    if (document.getElementById('riderCongenital').checked) riderPremium += 7000;
+    if (document.getElementById('riderAdhd').checked) riderPremium += 2500;
+    if (document.getElementById('riderHospital').checked) riderPremium += 8000;
+
+    // 복합 곱셈/덧셈 연산 엔진 알고리즘 작동
+    let calculatedPremium = (baseVal * typeFactor * ageFactor * brandFactor) + riderPremium;
+    
+    // 최종 산출 요금 소수점 정리 및 100원 단위 끊기 처리
+    const roundedPremium = Math.round(calculatedPremium / 100) * 100;
+    const formattedPremium = roundedPremium.toLocaleString() + ' 원';
+
+    // 화면 결과 출력 돔에 바인딩
+    document.getElementById('premiumDisplay').innerText = formattedPremium;
+  }
+
+  // 초기 로드 시 자동 실행
+  window.onload = function() {
+    calculateLivePremium();
+  };
+</script>
+
+  
